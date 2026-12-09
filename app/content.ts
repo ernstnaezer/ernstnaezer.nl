@@ -19,6 +19,8 @@ export const work: Work[] = [
     title: 'Developer Experience',
     body:
       'I lead the department behind the engineering platforms that around 300 engineers build on. ' +
+      'My product owners work as product managers: each owns a product vision for their platform, researches what engineers need, ' +
+      'builds the roadmap, shapes the budget and manages the vendors. ' +
       'I drove a new integration architecture that puts API ownership with the product teams, replaced the API gateway, ' +
       'and built paved roads that make the secure, compliant path also the fastest one. ' +
       'I chair the Engineering Steering Committee and introduced AI-assisted engineering across teams.',
