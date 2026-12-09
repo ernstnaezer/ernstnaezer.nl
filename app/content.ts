@@ -149,7 +149,7 @@ export const campaign = {
     'Summer 1924. Five fresh Miskatonic graduates set out for a lake house in the New England highlands and end up stranded in Copper Hills, ' +
       'a former mining town where a strange white herb has taken over the fields.',
     'I wrote the setting and have been running it for my group since 2023: more than twenty sessions so far, ' +
-      'around sixty characters, maps, handouts and generated artwork, all kept in one linked Obsidian vault. ' +
+      'with around sixty characters, maps, handouts and generated artwork. ' +
       'It is on a break while another game master runs something in between; we pick it up again next year.',
   ],
   figures: [
