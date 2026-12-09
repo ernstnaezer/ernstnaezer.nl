@@ -1,50 +1,142 @@
-"use client"
-import Video from "./components/video";
-import Image from "./components/image";
+import Image from 'next/image'
+import { demos, links, photos, talks, work } from './content'
 
-const media = [
-  {url:'/e-lvl-015.jpeg', title:'Hasard de Cheratte'},
-  {url:'/e-lvl-044.jpeg', title:'Hasard de Cheratte'},
-  {url:'/e-ilt-011.jpeg', title:'Institut Joseph Lemaire Tombeek'},
-  {url:'https://www.youtube.com/watch?v=HZ6Q224UPkc', title:'Breakpoint 2009, Microsoft Excel'},
-  {url:'https://www.youtube.com/watch?v=Rogqi5hvSXU', title:'Evoke 1998, Microsoft DOS'},
-  {url:'/e-cmb-062.jpeg', title:'Compagnie Maritiem Belgique'},
-]
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="mx-auto w-full max-w-5xl px-6 py-20 sm:py-24">
+      <h2 className="mb-10 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-white"
+    >
+      {children}
+    </a>
+  )
+}
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center justify-between">
-
-      <div className="w-screen b-white">
-        <div className="z-100 max-w-5xl w-full items-center justify-between font-mono text-sm flex">
-            <p className="fixed left-0 top-0 w-full justify-center pb-6 pt-8 bg-black lg:static lg:p-4">
-              Collection of photographs and work by&nbsp;
-              <code className="font-mono font-bold"><a href="mailto:mail@ernstnaezer.nl">Ernst Naezer</a></code>
-            </p>
+    <main>
+      <header className="relative flex min-h-[100svh] items-end">
+        <Image
+          src="/e-lvl-019.jpeg"
+          alt="Open blue doors in an abandoned building, Hasard de Cheratte"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" />
+        <div className="relative mx-auto w-full max-w-5xl px-6 pb-16 sm:pb-24">
+          <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">Ernst Naezer</h1>
+          <p className="mt-6 max-w-2xl text-lg text-neutral-200 sm:text-xl">
+            Product and technology leader. I build the platforms and organisations that let teams ship safely and
+            fast, and I like making complex things simple to use.
+          </p>
+          <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
+            <a href={`mailto:${links.email}`} className="hover:text-white text-neutral-300">
+              {links.email}
+            </a>
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white text-neutral-300">
+              LinkedIn
+            </a>
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white text-neutral-300">
+              GitHub
+            </a>
+          </nav>
         </div>
-      </div>
+      </header>
 
-      <div className="flex flex-col bg-cover bg-center w-screen h-screen mb-[100px]" style={{backgroundImage: "url('/e-lvl-019.jpeg')"}}>
-        <div className='scroll flex justify-center h-full mt-[85vh]'>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-12 h-12">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+      <Section id="work" title="Selected work">
+        <div className="grid gap-12 sm:grid-cols-2">
+          {work.map((w) => (
+            <article key={w.org}>
+              <p className="font-mono text-xs text-neutral-500">
+                {w.period} · {w.org}
+              </p>
+              <h3 className="mt-2 text-2xl font-semibold">{w.title}</h3>
+              <p className="mt-3 leading-relaxed text-neutral-300">{w.body}</p>
+              {w.links?.map((l) => (
+                <p key={l.href} className="mt-3 text-sm">
+                  <ExternalLink href={l.href}>{l.label} ↗</ExternalLink>
+                </p>
+              ))}
+            </article>
+          ))}
         </div>
+      </Section>
 
-        <div className="z-10 w-full flex font-mono text-sm justify-end text-right">
-          <p className="fixed lg:static p-4 backdrop-blur-2xl w-[20vw]">Hasard de Cheratte</p>
+      <Section id="talks" title="Talks">
+        <ul className="divide-y divide-neutral-800 border-y border-neutral-800">
+          {talks.map((t) => (
+            <li key={t.title} className="grid gap-1 py-4 sm:grid-cols-[4rem_14rem_1fr] sm:gap-6">
+              <span className="font-mono text-sm text-neutral-500">{t.year}</span>
+              <span className="text-sm text-neutral-400">{t.event}</span>
+              <span>
+                {t.href ? <ExternalLink href={t.href}>{t.title}</ExternalLink> : t.title}
+                {t.kind && <span className="ml-2 font-mono text-xs text-neutral-500">{t.kind}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="demoscene" title="Off the clock: demoscene">
+        <div className="grid gap-8 sm:grid-cols-3">
+          {demos.map((d) => (
+            <a key={d.href} href={d.href} target="_blank" rel="noopener noreferrer" className="group block">
+              <div className="relative aspect-video overflow-hidden bg-neutral-900">
+                <Image
+                  src={d.thumb}
+                  alt={`${d.title}, ${d.party}`}
+                  fill
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute bottom-2 right-2 bg-black/70 px-2 py-1 font-mono text-xs">▶ watch</span>
+              </div>
+              <h3 className="mt-3 font-semibold">
+                {d.title} <span className="font-normal text-neutral-400">· {d.party}</span>
+              </h3>
+              <p className="mt-1 text-sm text-neutral-400">{d.note}</p>
+            </a>
+          ))}
         </div>
-      </div>
-     
-      {media.map((item, idx) => (
-        item.url.indexOf("youtube") > 0
-          ? <Video key={idx} url={item.url} title={item.title}/> 
-          : <Image key={idx} url={item.url} title={item.title}/> 
-      ))}
+      </Section>
 
-     
-      <div className="p-12 font-mono">© 2023 Ernst Naezer</div>
+      <Section id="photography" title="Off the clock: photography">
+        <div className="grid gap-6 sm:grid-cols-2">
+          {photos.map((p) => (
+            <figure key={p.src}>
+              <Image
+                src={p.src}
+                alt={p.title}
+                width={p.width}
+                height={p.height}
+                sizes="(min-width: 640px) 50vw, 100vw"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="mt-2 font-mono text-xs text-neutral-500">{p.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
 
+      <footer className="mx-auto flex w-full max-w-5xl flex-wrap justify-between gap-4 border-t border-neutral-800 px-6 py-10 font-mono text-xs text-neutral-500">
+        <span>© {new Date().getFullYear()} Ernst Naezer</span>
+        <a href={`mailto:${links.email}`} className="hover:text-white">
+          {links.email}
+        </a>
+      </footer>
     </main>
   )
 }
