@@ -37,6 +37,14 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10" />
         <div className="relative mx-auto w-full max-w-5xl px-6 pb-16 sm:pb-24">
+          <Image
+            src="/ernst-naezer.jpg"
+            alt="Portrait of Ernst Naezer"
+            width={512}
+            height={512}
+            priority
+            className="mb-6 h-28 w-28 rounded-full object-cover ring-2 ring-white/80 sm:h-36 sm:w-36"
+          />
           <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">Ernst Naezer</h1>
           <p className="mt-6 max-w-2xl text-lg text-neutral-200 sm:text-xl">
             Product and technology leader. I build the platforms and organisations that let teams ship safely and
