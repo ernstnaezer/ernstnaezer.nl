@@ -59,6 +59,25 @@ export const work: Work[] = [
       'an Android SDK that wraps card payments (including contactless), card readers and the receipt printer ' +
       'in simple APIs, with a simulator, sample apps and documentation.',
   },
+  {
+    period: '2007 – 2011',
+    org: 'Mirabeau',
+    title: 'Building the Rotterdam office',
+    body:
+      'Mirabeau split its units once they grew beyond about 150 people, to stay close to its clients. ' +
+      'As one of the first engineers in the new Rotterdam office, I helped hire and build the engineering teams ' +
+      'and set up the engineering practices.',
+  },
+  {
+    period: '2002 – 2007',
+    org: 'Auxilium',
+    title: 'From websites to business applications',
+    body:
+      'Drove the move from building content websites to business applications on the Castle MonoRail framework, ' +
+      'bringing in automated testing, version control, continuous integration and modern development practices. ' +
+      'Elected to the Castle Project committer team; active on the mailing list, contributing improvements and helping the community.',
+    links: [{ label: 'Castle MonoRail on GitHub', href: 'https://github.com/castleproject/MonoRail' }],
+  },
 ]
 
 export type Talk = { year: string; event: string; title: string; href?: string; kind?: string }
