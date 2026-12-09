@@ -142,6 +142,27 @@ export const demos: Demo[] = [
   },
 ]
 
+export const campaign = {
+  title: 'Devil’s Fang',
+  subtitle: 'A Call of Cthulhu campaign in a world of my own',
+  body: [
+    'Summer 1924. Five fresh Miskatonic graduates set out for a lake house in the New England highlands and end up stranded in Copper Hills, ' +
+      'a former mining town where a strange white herb has taken over the fields.',
+    'I wrote the setting and have been running it for my group since 2023: more than twenty sessions so far, ' +
+      'around sixty characters, maps, handouts and generated artwork, all kept in one linked Obsidian vault. ' +
+      'It is on a break while another game master runs something in between; we pick it up again next year.',
+  ],
+  figures: [
+    { src: '/devils-fang/emily-henderson.jpg', name: 'Emily Henderson', role: 'The woman on the road' },
+    { src: '/devils-fang/thomas-carter.jpg', name: 'Thomas Carter', role: 'Sheriff' },
+    { src: '/devils-fang/mother-superior-agatha.jpg', name: 'Mother Superior Agatha', role: 'Orphanage' },
+    { src: '/devils-fang/john-parker.jpg', name: 'John Parker', role: 'Reverend' },
+    { src: '/devils-fang/aaron-grant.jpg', name: 'Aaron Grant', role: 'Enforcer' },
+    { src: '/devils-fang/anatol-korzha-masked.jpg', name: 'Anatol Korzha', role: 'Masked' },
+  ],
+  feature: { src: '/devils-fang/devils-fang.jpg', title: 'Devil’s Fang, the herb', width: 816, height: 1456 },
+}
+
 export type Photo = { src: string; title: string; width: number; height: number }
 
 export const photos: Photo[] = [

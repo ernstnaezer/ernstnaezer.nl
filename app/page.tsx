@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { demos, links, photos, talks, work } from './content'
+import { campaign, demos, links, photos, talks, work } from './content'
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -109,6 +109,49 @@ export default function Home() {
               </h3>
               <p className="mt-1 text-sm text-neutral-400">{d.note}</p>
             </a>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="tabletop" title="Off the clock: tabletop">
+        <div className="grid gap-8 sm:grid-cols-[1fr_12rem]">
+          <div>
+            <h3 className="text-2xl font-semibold">{campaign.title}</h3>
+            <p className="mt-1 text-neutral-400">{campaign.subtitle}</p>
+            {campaign.body.map((para) => (
+              <p key={para} className="mt-4 leading-relaxed text-neutral-300">
+                {para}
+              </p>
+            ))}
+          </div>
+          <figure className="mx-auto w-full max-w-[12rem]">
+            <Image
+              src={campaign.feature.src}
+              alt={campaign.feature.title}
+              width={campaign.feature.width}
+              height={campaign.feature.height}
+              sizes="(min-width: 640px) 12rem, 100vw"
+              className="w-full"
+            />
+            <figcaption className="mt-2 font-mono text-xs text-neutral-500">{campaign.feature.title}</figcaption>
+          </figure>
+        </div>
+        <div className="mt-10 grid grid-cols-3 gap-4 sm:grid-cols-6">
+          {campaign.figures.map((f) => (
+            <figure key={f.src}>
+              <Image
+                src={f.src}
+                alt={`${f.name}, ${f.role}`}
+                width={480}
+                height={856}
+                sizes="(min-width: 640px) 16vw, 33vw"
+                className="aspect-[3/4] w-full object-cover object-top"
+              />
+              <figcaption className="mt-2 text-sm leading-tight">
+                {f.name}
+                <span className="block font-mono text-xs text-neutral-500">{f.role}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </Section>
