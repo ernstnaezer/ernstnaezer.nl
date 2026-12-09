@@ -15,8 +15,11 @@ export const metadata: Metadata = {
     title: 'Ernst Naezer',
     description,
     url: 'https://ernstnaezer.nl',
-    images: ['/e-lvl-019.jpeg'],
+    siteName: 'Ernst Naezer',
     type: 'profile',
+  },
+  twitter: {
+    card: 'summary_large_image',
   },
 }
 
