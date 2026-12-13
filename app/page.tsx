@@ -3,7 +3,7 @@ import { campaign, demos, links, photos, talks, work } from './content'
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mx-auto w-full max-w-5xl px-6 py-20 sm:py-24">
+    <section id={id} className="mx-auto w-full max-w-5xl px-6 py-12 sm:py-16">
       <h2 className="mb-10 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">{title}</h2>
       {children}
     </section>
@@ -47,8 +47,8 @@ export default function Home() {
           />
           <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">Ernst Naezer</h1>
           <p className="mt-6 max-w-2xl text-lg text-neutral-200 sm:text-xl">
-            Product and technology leader. I build the platforms and organisations that let teams ship safely and
-            fast, and I like making complex things simple to use.
+            I started out writing software. These days I lead teams that run and modernise the IT services people
+            rely on every day. I still enjoy making complex things simple.
           </p>
           <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm">
             <a href={`mailto:${links.email}`} className="hover:text-white text-neutral-300">
@@ -64,15 +64,34 @@ export default function Home() {
         </div>
       </header>
 
+      <Section id="how-i-work" title="How I work">
+        <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-neutral-300">
+          <p>
+            I want the organisations I lead to be places where people can do their best work. For me, that starts
+            with being clear about where we’re going, explaining the choices we make and trusting people to make
+            decisions.
+          </p>
+          <p>
+            Sometimes that means investing in new technology. Sometimes it means changing who makes a decision,
+            or simply getting the right people in the same room.
+          </p>
+        </div>
+      </Section>
+
       <Section id="work" title="Selected work">
-        <div className="grid gap-12 sm:grid-cols-2">
+        <div className="grid gap-12 md:grid-cols-2">
           {work.map((w) => (
             <article key={w.org}>
-              <p className="font-mono text-xs text-neutral-500">
+              <p className="font-mono text-xs text-neutral-400">
                 {w.period} · {w.org}
               </p>
-              <h3 className="mt-2 text-2xl font-semibold">{w.title}</h3>
-              <p className="mt-3 leading-relaxed text-neutral-300">{w.body}</p>
+              <h3 className={`mt-2 font-semibold ${w.featured ? 'text-3xl' : 'text-2xl'}`}>{w.title}</h3>
+              <p className="mt-1 text-sm text-neutral-400">{w.role}</p>
+              {w.body.map((para) => (
+                <p key={para} className="mt-4 leading-relaxed text-neutral-300">
+                  {para}
+                </p>
+              ))}
               {w.links?.map((l) => (
                 <p key={l.href} className="mt-3 text-sm">
                   <ExternalLink href={l.href}>{l.label} ↗</ExternalLink>
@@ -83,7 +102,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="talks" title="Talks">
+      <Section id="talks" title="Selected talks">
         <ul className="divide-y divide-neutral-800 border-y border-neutral-800">
           {talks.map((t) => (
             <li key={t.title} className="grid gap-1 py-4 sm:grid-cols-[4rem_14rem_1fr] sm:gap-6">
@@ -96,6 +115,15 @@ export default function Home() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="volunteering" title="Off the clock: volunteering">
+        <h3 className="text-2xl font-semibold">SVZ Zoetermeer</h3>
+        <p className="mt-4 max-w-3xl leading-relaxed text-neutral-300">
+          Since 2024 I’ve chaired SVZ Zoetermeer, a sports club with around 150 members. We’re working with the
+          municipality to find a new home for the club and agree on how we’ll keep members safe and supervise
+          activities there.
+        </p>
       </Section>
 
       <Section id="demoscene" title="Off the clock: demoscene">

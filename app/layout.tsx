@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 const description =
-  'Product and technology leader: platforms, developer experience and digital transformation. Also demoscene and photography.'
+  'Ernst Naezer on leading technology teams, modernising IT and keeping essential services running. Also demoscene, tabletop games and photography.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ernstnaezer.nl'),

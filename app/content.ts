@@ -7,8 +7,10 @@ export const links = {
 export type Work = {
   period: string
   org: string
+  role: string
   title: string
-  body: string
+  featured?: boolean
+  body: string[]
   links?: { label: string; href: string }[]
 }
 
@@ -16,23 +18,26 @@ export const work: Work[] = [
   {
     period: '2024 – now',
     org: 'ANWB',
-    title: 'Developer Experience',
-    body:
-      'I lead the department behind the engineering platforms that around 300 engineers build on. ' +
-      'My product owners work as product managers: each owns a product vision for their platform, researches what engineers need, ' +
-      'builds the roadmap, shapes the budget and manages the vendors. ' +
-      'I drove a new integration architecture that puts API ownership with the product teams, replaced the API gateway, ' +
-      'and built paved roads that make the secure, compliant path also the fastest one. ' +
-      'I chair the Engineering Steering Committee and introduced AI-assisted engineering across teams.',
+    role: 'Tribe Lead Developer Experience',
+    title: 'Modernising IT at ANWB',
+    featured: true,
+    body: [
+      'I sit on the Group IT management team and lead a department of around 40 people. We run business-critical applications, integration services and the platforms some 300 engineers use every day.',
+      'I chair the Engineering Steering Committee. I also take regular shifts as Incident Manager, coordinating the response to major disruptions across ANWB.',
+      'We’re moving responsibility for integrations to the teams that know the business processes best. We’ve also worked with Risk & Control to build approvals into the software release process, saving colleagues the work of collecting around 1,500 screenshots a year.',
+    ],
   },
   {
     period: '2018 – 2024',
     org: 'NN Bank',
+    role: 'Head of Engineering from 2021',
     title: 'Making NN',
-    body:
-      'Changed how product teams get their work: management chooses the customer problem, teams own the solution. ' +
-      'It started in Mortgages and became the way of working for six business lines. ' +
-      'Built the engineering practice from zero to about 40 people, and a hiring process that brought in around 250 engineers.',
+    featured: true,
+    body: [
+      'At NN Bank I built an internal agency of around 40 engineers and designers from scratch. It gave us room to try a different way of working.',
+      'Together with the Mortgages management team, we changed how we decided what to build. We agreed on which customer problem mattered most, then gave teams the freedom to work with customers to find out what helped.',
+      'What started in Mortgages spread to six business lines across three parts of the company. As those teams took up the new approach, we moved the engineers and designers out of the agency and into the business lines themselves.',
+    ],
     links: [
       {
         label: 'NN Bank Annual Report 2022, p. 26–27',
@@ -43,11 +48,11 @@ export const work: Work[] = [
   {
     period: '2014 – 2018',
     org: 'ING',
+    role: 'Enterprise Architect / Transformation Lead',
     title: 'API Thinking',
-    body:
-      'Brought API-as-a-product thinking to ING. Wrote the internal guidelines for API design and governance, ' +
-      'trained colleagues across the bank and spoke at international API conferences. ' +
-      'Member of the API Con advisory board.',
+    body: [
+      'I worked on ING’s international platform strategy and wrote guidelines for designing and managing APIs. In service blueprinting workshops, business colleagues, designers and engineers mapped customer journeys to the processes and systems behind them. A colleague and I trained more than 1,000 people across the bank.',
+    ],
     links: [
       { label: 'Talk at WeAreDevelopers 2018', href: 'https://www.youtube.com/watch?v=loplIgGhDzw' },
     ],
@@ -55,29 +60,29 @@ export const work: Work[] = [
   {
     period: '2011 – 2014',
     org: 'Wincor Nixdorf',
+    role: 'Engineering Manager',
     title: 'Aevi payments SDK',
-    body:
-      'Made a complex payment terminal usable for developers without a payments background: ' +
-      'an Android SDK that wraps card payments (including contactless), card readers and the receipt printer ' +
-      'in simple APIs, with a simulator, sample apps and documentation.',
+    body: [
+      'I built and led a team of five engineers in the Netherlands and the UK. We developed an Android toolkit that let developers without a payments background integrate secure card and contactless payments into their apps. A simulator let them try it out without a physical terminal.',
+    ],
   },
   {
     period: '2007 – 2011',
     org: 'Mirabeau',
+    role: 'Engineering Manager',
     title: 'Building the Rotterdam office',
-    body:
-      'Mirabeau split its units once they grew beyond about 150 people, to stay close to its clients. ' +
-      'As one of the first engineers in the new Rotterdam office, I helped hire and build the engineering teams ' +
-      'and set up the engineering practices.',
+    body: [
+      'Mirabeau split its units once they grew beyond about 150 people to stay close to its clients. As the first engineer in the new Rotterdam office, I built a team of eight .NET engineers and took responsibility for the technical delivery of client projects.',
+    ],
   },
   {
     period: '2002 – 2007',
     org: 'Auxilium',
+    role: 'Lead Engineer',
     title: 'From websites to business applications',
-    body:
-      'Drove the move from building content websites to business applications on the Castle MonoRail framework, ' +
-      'bringing in automated testing, version control, continuous integration and modern development practices. ' +
-      'Elected to the Castle Project committer team; active on the mailing list, contributing improvements and helping the community.',
+    body: [
+      'I led the move from content websites to business applications built on Castle MonoRail, introducing automated testing, version control and continuous integration. I was elected to the Castle Project committer team and helped other developers on the mailing list.',
+    ],
     links: [{ label: 'Castle MonoRail on GitHub', href: 'https://github.com/castleproject/MonoRail' }],
   },
 ]
@@ -148,9 +153,7 @@ export const campaign = {
   body: [
     'Summer 1924. Five fresh Miskatonic graduates set out for a lake house in the New England highlands and end up stranded in Copper Hills, ' +
       'a former mining town where a strange white herb has taken over the fields.',
-    'I wrote the setting and have been running it for my group since 2023: more than twenty sessions so far, ' +
-      'with around sixty characters, maps, handouts and generated artwork. ' +
-      'It is on a break while another game master runs something in between; we pick it up again next year.',
+    'I wrote the setting for my group. Since 2023 we’ve played more than twenty sessions, with around sixty characters, maps, handouts and generated artwork.',
   ],
   figures: [
     { src: '/devils-fang/emily-henderson.jpg', name: 'Emily Henderson', role: 'The woman on the road' },
